@@ -1,5 +1,11 @@
-# 7.1 — More detailed reports, not another dashboard
+# Release 7.3 — Content and Audience Intelligence
 
-The user's supplied eight-page CCHQ Weekly Digital Report (week ending 22 Nov 2026) was used as an information-architecture reference. This release expands reporting beyond the prior seven summary pages and offers up to 16 sections, detailed source breakdowns, explicit prior-week vs prior-four-week comparisons, editable commentary, source definitions, and missing-data warnings. It intentionally does **not** copy proprietary editorial analysis or assert that the 2026 CCHQ score equation applies to other Pages.
+**Design:** Preserves the 7.2 light editorial theme, compact navy navigation, title-case headings and minimal iconography. Adds horizontally scrollable Analytics tabs rather than cluttering the main sidebar.
 
-The primary output is an updated **GitHub-ready website ZIP**. Meta API connection, real-user UAT and scheduled report engine alignment remain outstanding. All included data is fictional.
+**Reporting:** Report Studio retains the 7.1 16-section structure and now offers six additional sections. Post selections can be made in the detail pop-up. The PDF/print preview includes imagery or clearly labelled illustrative placeholders. PowerPoint exports include the new breakdowns and content metrics as editable tables rather than claiming editable real post images.
+
+**Supabase:** Four new RLS-protected dataset types for geography, post comments, video insights and advertising breakdowns; extra media and creative URL fields; security-invoker demo summary views; sample data; a protected enrichment Edge Function and a 20-minute conditional cron invocation.
+
+**Verified:** PostgreSQL migration success, sample row counts under anonymous Row Level Security, scheduled cron registration, HTML/CSS file presence, JavaScript syntax, and eleven analytics tab render functions plus six report section render functions via a VM unit harness.
+
+**Not verified:** Actual permission grants or live data from Meta, browser visual rendering due environment restrictions, and scheduled report parity with the manual browser exporter.
