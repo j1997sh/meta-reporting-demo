@@ -1,63 +1,50 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14283e">
-  <meta name="description" content="META Reporting – fictional Facebook network analytics, social listening and MP office workspaces.">
-  <title>META Reporting | Reporting and Insights</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="extensions.css">
-  <link rel="stylesheet" href="cloud-workspace.css">
-  <link rel="stylesheet" href="intelligence.css">
-  <link rel="stylesheet" href="refinement.css">
-  <link rel="stylesheet" href="peer-benchmarks.css">
-  <link rel="stylesheet" href="analytics-home.css">
-  <link rel="stylesheet" href="report-pro.css">
-  <link rel="stylesheet" href="home-priorities.css">
-  <script src="jszip.min.js" defer></script>
-  <script src="pptxgen.min.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="extensions.js" defer></script>
-  <script src="supabase-bridge.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
-  <script src="cloud-workspace.js" defer></script>
-  <script src="intelligence.js" defer></script>
-  <script src="refinement.js" defer></script>
-  <script src="peer-benchmarks.js" defer></script>
-  <script src="analytics-home.js" defer></script>
-  <script src="report-pro.js" defer></script>
-  <script src="home-priorities.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>META Reporting — Portfolio intelligence</title>
+<meta name="description" content="Meta Business Portfolio analytics, live dashboard and reports demonstration">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
-      <a href="#overview" class="brand" aria-label="META Reporting home"><span class="brand-mark">M</span><span><strong>META Reporting</strong><small>Network intelligence</small></span></a>
-      <div class="sidebar-label">WORKSPACE</div>
-      <nav id="navigation" aria-label="Main navigation">
-        <a href="#overview" data-view="overview"><span>◫</span> Overview</a>
-        <a href="#accounts" data-view="accounts"><span>▦</span> MPs & accounts</a>
-        <a href="#league" data-view="league"><span>≡</span> League table</a>
-        <a href="#compare" data-view="compare"><span>⇄</span> Compare MPs</a>
-        <a href="#audience" data-view="audience"><span>⌁</span> Audience</a>
-        <a href="#content" data-view="content"><span>▤</span> Content explorer</a>
-        <a href="#activity" data-view="activity"><span>▦</span> Activity monitor</a>
-        <a href="#campaigns" data-view="campaigns"><span>◈</span> Campaigns</a>
-        <a href="#advertising" data-view="advertising"><span>◎</span> Advertising</a>
-        <a href="#reports" data-view="reports"><span>⇩</span> Reports</a>
-      </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span> Demonstration workspace <small>Fictional MPs · Simulated data</small></div>
-    </aside>
-    <div class="main-wrap">
-      <header class="topbar">
-        <button id="menu-toggle" class="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-        <div class="breadcrumb">META Reporting <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
-        <div class="top-actions"><label for="global-period" class="sr-only">Reporting period</label><select id="global-period" aria-label="Reporting period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Full data year</option></select><span class="demo-chip" id="database-status" data-status="loading">CONNECTING TO SUPABASE…</span></div>
-      </header>
-      <main id="main-content" tabindex="-1" aria-live="polite"></main>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-name">META <strong>Reporting</strong></span><span class="brand-sub">Portfolio intelligence</span></div>
+    <div class="side-caption">DEMONSTRATION PORTFOLIO</div>
+    <nav aria-label="Primary navigation" id="nav">
+      <button class="nav-item active" data-view="overview">Overview</button>
+      <button class="nav-item" data-view="analytics">Analytics</button>
+      <button class="nav-item" data-view="accounts">Accounts & assets</button>
+      <button class="nav-item" data-view="reports">Reports</button>
+      <button class="nav-item" data-view="data">Data & connections</button>
+    </nav>
+    <div class="side-bottom"><span class="status-dot"></span><span>Fictional data<br><small>Supabase-connected demo</small></span></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">Menu</button>
+      <div class="top-identity"><span id="crumb">Portfolio / Overview</span><span class="top-project">META Reporting 7.0</span></div>
+      <div class="top-controls"><span class="demo-pill">FICTIONAL DEMO</span><span class="live-indicator" id="liveStatus">Connecting…</span><button id="refreshBtn" class="btn subtle">Refresh</button><button id="authBtn" class="btn subtle">Sign in</button></div>
     </div>
-  </div>
-  <div id="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+    <section class="content">
+      <div class="page-header">
+       <div><p class="eyebrow" id="sectionEyebrow">BUSINESS PORTFOLIO</p><h1 id="pageTitle">Portfolio overview</h1><p class="subtitle" id="pageSubtitle">A single view of organic, paid and account performance.</p></div>
+       <div class="filters"><label>Scope <select id="scopeSelect" aria-label="Reporting scope"><option value="all">Entire portfolio</option></select></label><label>Period <select id="periodSelect" aria-label="Reporting period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="70">Last 10 weeks</option><option value="90">Last 90 days</option></select></label></div>
+      </div>
+      <div class="notice" id="notice"><strong>Fictional reporting environment.</strong> All member names, posts, engagement and advertising statistics are simulated. There are no connected real Meta accounts.</div>
+      <div id="app" aria-live="polite"><div class="loading">Loading portfolio reporting data…</div></div>
+      <footer class="footer"><span>META Reporting · Business Portfolio analytics</span><span>Sources and collection dates shown in Data & connections</span></footer>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+ <form id="loginForm"><div class="auth-dialog-head"><div><p class="eyebrow">PRIVATE WORKSPACE</p><h2 id="authTitle">Sign in to META Reporting</h2></div><button class="btn small subtle" id="closeAuth" type="button" aria-label="Close sign in">Close</button></div>
+ <p class="small muted">HQ and member access is controlled by Supabase permissions. Ask HQ to invite you before signing in.</p>
+ <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="name@organisation.org.uk"></label>
+ <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+ <div id="authError" class="auth-error" role="alert"></div><button type="submit" class="btn teal" style="width:100%">Sign in</button>
+ <p class="footnote">Demo mode remains public and fictional. Passwords are sent directly to Supabase Auth over HTTPS and are not stored by META Reporting.</p></form>
+</dialog>
+<script src="jszip.min.js"></script><script src="pptxgen.min.js"></script><script src="demo-fallback.js"></script><script src="app.js"></script>
+</body></html>
